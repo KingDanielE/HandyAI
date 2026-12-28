@@ -7,6 +7,29 @@ Waitlist landing page for **handy AI**, the AI maintenance coordinator for prope
 - Every page is pre-rendered as static HTML. The only server code is the waitlist endpoint `POST /api/waitlist`.
 - Light/dark mode follows the visitor's system setting.
 
+## About the full product
+
+handy AI is an AI maintenance coordinator for property managers in Israel. It works over WhatsApp, so tenants and contractors have nothing to install.
+
+**What it does**
+
+1. **Report:** a tenant describes the problem in a WhatsApp message, with photos if needed. The AI asks follow-up questions and turns the conversation into a clear ticket.
+2. **Approve:** the property manager gets a summary and approves or rejects it with one tap.
+3. **Find a contractor:** handy AI contacts suitable contractors and collects prices and availability.
+4. **Schedule:** it agrees on a time with the tenant and the contractor, sends reminders and handles changes.
+5. **Finish:** the tenant confirms the repair, and the manager gets the details to pay the contractor directly.
+
+It works in Hebrew and English, flags emergencies to the manager right away, and includes a web dashboard for tickets, properties, tenants and contractors.
+
+**How it's built**
+
+- **Backend:** Python, Flask and PostgreSQL, with background workers for messages and reminders.
+- **AI:** Claude, through the Anthropic API. The AI understands messages and drafts replies; regular code checks its output and decides what happens next.
+- **Messaging:** WhatsApp Cloud API.
+- **Quality:** an automated test suite covers the main flows, from the first report to payment.
+
+This repository contains only the landing page. The product's code is in a private repository.
+
 ## Run locally
 
 Requires Node.js 20.9 or newer.
